@@ -327,7 +327,7 @@ class App:
         self.iface = opts.get("interface") or os.environ.get("NETCONTROL_IFACE") or route_iface
         self.ignore = {own_mac(self.iface)} | {m.lower() for m in opts.get("ignore_macs", [])}
         # names given to static leases become the device names in HA
-        self.names = {l["mac"].lower().replace("-", ":"): l["name"]
+        self.names = {l["mac"].strip().lower().replace("-", ":"): l["name"].strip()
                       for l in opts.get("static_leases", []) if l.get("name")}
         self.store = Store(STATE_FILE)
         self.fw = Firewall(self.iface)

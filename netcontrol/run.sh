@@ -15,8 +15,8 @@ if bashio::config.true 'dhcp_enabled'; then
   touch /data/dnsmasq.leases
   STATIC=()
   for i in $(bashio::config 'static_leases|keys'); do
-    MAC="$(bashio::config "static_leases[${i}].mac" | tr 'A-F-' 'a-f:')"
-    IP="$(bashio::config "static_leases[${i}].ip")"
+    MAC="$(bashio::config "static_leases[${i}].mac" | tr -d '[:space:]' | tr 'A-F-' 'a-f:')"
+    IP="$(bashio::config "static_leases[${i}].ip" | tr -d '[:space:]')"
     NAME="$(bashio::config "static_leases[${i}].name" '')"
     # dnsmasq host names: letters, digits and hyphens only
     NAME="$(echo "${NAME}" | tr ' _' '--' | tr -cd 'A-Za-z0-9-')"

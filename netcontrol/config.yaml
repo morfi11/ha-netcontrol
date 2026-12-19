@@ -1,0 +1,44 @@
+name: NetControl
+version: "1.2.0"
+slug: netcontrol
+description: Turn internet access on/off for the whole house or per device, with schedules.
+arch: [aarch64, armv7, amd64]
+init: false
+startup: services
+boot: auto
+host_network: true
+homeassistant_api: true
+services:
+  - mqtt:need
+privileged:
+  - NET_ADMIN
+  - NET_RAW
+options:
+  interface: ""
+  dhcp_enabled: false
+  gateway_ip: 10.0.0.1
+  dhcp_start: 10.0.0.100
+  dhcp_end: 10.0.0.250
+  netmask: 255.255.255.0
+  lease_time: 12h
+  dns_servers:
+    - 1.1.1.1
+    - 8.8.8.8
+  static_leases: []
+  ignore_macs: []
+schema:
+  interface: str?
+  dhcp_enabled: bool
+  gateway_ip: str
+  dhcp_start: str
+  dhcp_end: str
+  netmask: str
+  lease_time: str
+  dns_servers:
+    - str
+  static_leases:
+    - mac: match(^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$)
+      ip: match(^([0-9]{1,3}\.){3}[0-9]{1,3}$)
+      name: str?
+  ignore_macs:
+    - str
